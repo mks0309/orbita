@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+:root {
+  --font-sans: 'SF Pro Display', 'Roboto', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  --font-mono: 'SF Mono', 'Roboto Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-telemetry {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile cinema HUD glass */
+.glass-hud {
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+/* Safe-area aware positioning utilities for Android notches, punch-holes & gesture bars */
+.safe-top-bar {
+  top: calc(var(--safe-top) + 12px);
+  left: calc(var(--safe-left) + 12px);
+  right: calc(var(--safe-right) + 12px);
+}
+
+.safe-bottom-dock {
+  bottom: calc(var(--safe-bottom) + 16px);
+}
+
+/* Short-height landscape phones (e.g. 844x390, 915x412) */
+@media (max-height: 500px) and (orientation: landscape) {
+  .safe-top-bar {
+    top: calc(var(--safe-top) + 8px);
+  }
+  .safe-bottom-dock {
+    bottom: calc(var(--safe-bottom) + 8px);
+  }
+  .landscape-compact-card {
+    top: calc(var(--safe-top) + 52px) !important;
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+  }
+  .landscape-hide {
+    display: none !important;
+  }
+}
+
+/* Custom sleek scrollbars inside drawers */
+.orbita-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.orbita-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.orbita-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+}
+
+.orbita-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+@keyframes softPulse {
+  0%, 100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+.animate-soft-pulse {
+  animation: softPulse 2.4s ease-in-out infinite;
+}
