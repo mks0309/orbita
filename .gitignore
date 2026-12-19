@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.DS_Store
+*.tsbuildinfo
+*.local
+.env
+.env.*
+android/app/build/
+android/.gradle/
